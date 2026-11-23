@@ -223,7 +223,7 @@ As assinaturas devem bater **exatamente** com o UML da seção 7. Todas as mensa
 - `calcularValor()` devolve `VALOR_BASE + VALOR_HORA * horas`; `getTipo()` devolve `"Cirurgia"`.
 
 ### `VendaProduto implements Pagavel` (extra: a ideia do slide 10 virando código)
-- `private String descricao` (obrigatória), `private double precoUnitario` (> 0), `private int quantidade` (≥ 1), `private final LocalDate data` (= `LocalDate.now()`).
+- `private String descricao` (obrigatória), `private double precoUnitario` (≥ 0; 0 = brinde), `private int quantidade` (≥ 1), `private final LocalDate data` (= `LocalDate.now()`).
 - `calcularValor()` devolve `precoUnitario * quantidade`. Getters e `toString()` (`"Ração 1kg x2 | R$ 90,00"`).
 - Comente: **não é um Atendimento**, mas entra no faturamento só por ser `Pagavel` **[interface × herança]**.
 

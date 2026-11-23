@@ -107,6 +107,8 @@ public abstract class Atendimento implements Pagavel, Agendavel,Comparable<Atend
     }
 
 
+
+
     /** Devolve o número do atendimento. */
     public int getId(){
         return id;
