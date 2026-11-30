@@ -130,5 +130,31 @@ public class Clinica {
         return digitos;
     }
 
+    public void registrar(Atendimento atendimento){
+        if(atendimento == null){
+            throw new DadoInvalidoException("Atendimento invalido!");
+        }
+        if(atendimentos.contains(atendimento)){
+            throw new OperacaoInvalidaException("Atendimento ja registrado!");
+        }
+        if(atendimento.getVeterinario() == null){
+            throw new OperacaoInvalidaException("Veterinario Invalido!");
+        }
+        if(!animalEncontrado(atendimento)){
+
+        }
+
+
+    }
+
+    private boolean animalEncontrado(Atendimento atendimento){
+        for(Tutor e : tutores) {
+            List<Animal> animais = e.getAnimais();
+            if (animais.contains(atendimento.getAnimal())) {
+               return true;
+            }
+        }
+        return false;
+    }
 
 }
