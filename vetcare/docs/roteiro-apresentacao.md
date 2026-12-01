@@ -1,23 +1,24 @@
 # Roteiro da apresentação
 
-Duração prevista: **9 a 10 minutos**, mais as perguntas. São 14 slides. O tempo de cada um é uma referência; a demonstração ao vivo é opcional e pode substituir o slide 12.
+Duração prevista: **9 a 10 minutos**, mais as perguntas. São 15 slides. O tempo de cada um é uma referência; a demonstração ao vivo é opcional e pode substituir o slide 13.
 
 | # | Slide | Tempo |
 |---|---|---|
 | 1 | Capa | 20 s |
 | 2 | O que o VetCare faz | 40 s |
-| 3 | O mapa: a Clínica no centro | 60 s |
-| 4 | Três famílias de classes | 45 s |
-| 5 | O CPF não muda | 45 s |
-| 6 | O prontuário nasce com o animal | 45 s |
-| 7 | Um nome, vários jeitos de chamar | 40 s |
-| 8 | A cirurgia tem uma regra a mais | 50 s |
-| 9 | A clínica soma tudo o que é cobrável | 50 s |
-| 10 | A agenda se ordena sozinha | 40 s |
-| 11 | Dado ruim × regra quebrada | 35 s |
-| 12 | A demonstração | 50 s |
-| 13 | Os erros que encontramos | 45 s |
-| 14 | Da proposta ao código | 30 s |
+| 3 | O diagrama da proposta | 45 s |
+| 4 | O mapa: a Clínica no centro | 60 s |
+| 5 | Três famílias de classes | 45 s |
+| 6 | O CPF não muda | 45 s |
+| 7 | O prontuário nasce com o animal | 45 s |
+| 8 | Um nome, vários jeitos de chamar | 40 s |
+| 9 | A cirurgia tem uma regra a mais | 50 s |
+| 10 | A clínica soma tudo o que é cobrável | 50 s |
+| 11 | A agenda se ordena sozinha | 40 s |
+| 12 | Dado ruim × regra quebrada | 35 s |
+| 13 | A demonstração | 50 s |
+| 14 | Os erros que encontramos | 45 s |
+| 15 | Da proposta ao código | 30 s |
 
 ## O que falar em cada parte
 
@@ -25,29 +26,31 @@ Duração prevista: **9 a 10 minutos**, mais as perguntas. São 14 slides. O tem
 
 **2. O que o VetCare faz.** As seis funcionalidades da proposta: cadastro de tutores e veterinários, cadastro de cães e gatos ligados ao tutor, atendimentos com regra de preço, agenda, prontuário e faturamento. Todas existem no código e aparecem na demonstração.
 
-**3. O mapa.** Começar pela `Clinica`, no centro: ela agrega tutores, veterinários, atendimentos e vendas, e usa animais, prontuários e o contrato `Pagavel`. Na proposta ela estava isolada, e esta foi a maior correção do UML. Mostrar as três famílias em volta (pessoas à esquerda, atendimentos à direita, animais embaixo) e as interfaces em cima.
+**3. O diagrama da proposta.** Mostrar o UML que foi aprovado e o que estava errado nele: a `Clinica` isolada, ligada só à `Pessoa`; faltava a ligação `Atendimento` → `Veterinario`; a herança usava seta cheia em vez do triângulo vazado; não havia atributos, métodos, visibilidade nem multiplicidades; e `VendaProduto`, `StatusAtendimento` e `Comparable` não apareciam.
 
-**4. Três famílias.** `Pessoa`, `Animal` e `Atendimento` são abstratas: não existe "uma pessoa" solta, só um tutor ou um veterinário. Cada uma tem um método abstrato (`getDescricao`, `getEspecie`, `getTipo`) que obriga as filhas a se descreverem. As filhas chamam o construtor da mãe com `super(...)`.
+**4. O mapa.** Começar pela `Clinica`, no centro: ela agrega tutores, veterinários, atendimentos e vendas, e usa animais, prontuários e o contrato `Pagavel`. É a correção principal em relação ao diagrama do slide anterior. Mostrar as três famílias em volta (pessoas à esquerda, atendimentos à direita, animais embaixo) e as interfaces em cima.
 
-**5. O CPF não muda.** Encapsulamento: os atributos são `private`, o CPF é `final` e não tem setter. O `normalizarCpf` guarda só os dígitos e recusa CPF com tamanho errado ou com todos os dígitos iguais. O `getAnimais()` devolve uma cópia que não pode ser alterada. Citar os quatro modificadores e onde cada um aparece.
+**5. Três famílias.** `Pessoa`, `Animal` e `Atendimento` são abstratas: não existe "uma pessoa" solta, só um tutor ou um veterinário. Cada uma tem um método abstrato (`getDescricao`, `getEspecie`, `getTipo`) que obriga as filhas a se descreverem. As filhas chamam o construtor da mãe com `super(...)`.
 
-**6. O prontuário nasce com o animal.** Composição: o `Animal` cria o `Prontuario` no próprio construtor, e o construtor do prontuário é de pacote, então ninguém fora do `modelo` cria um prontuário solto. Comparar com a agregação do `Tutor`: os animais existem sem o tutor.
+**6. O CPF não muda.** Encapsulamento: os atributos são `private`, o CPF é `final` e não tem setter. O `normalizarCpf` guarda só os dígitos e recusa CPF com tamanho errado ou com todos os dígitos iguais. O `getAnimais()` devolve uma cópia que não pode ser alterada. Citar os quatro modificadores e onde cada um aparece.
 
-**7. Um nome, vários jeitos de chamar.** Sobrecarga: construtores que repassam com `this(...)` (o telefone vira "não informado", a especialidade vira "Clínico geral") e os métodos `agendar` e `cadastrar`, com o mesmo nome e parâmetros diferentes.
+**7. O prontuário nasce com o animal.** Composição: o `Animal` cria o `Prontuario` no próprio construtor, e o construtor do prontuário é de pacote, então ninguém fora do `modelo` cria um prontuário solto. Comparar com a agregação do `Tutor`: os animais existem sem o tutor.
 
-**8. A cirurgia tem uma regra a mais.** Sobrescrita: a `Cirurgia` exige 24 horas de antecedência, faz só essa checagem e repassa o resto para o `super.agendar`. Polimorfismo: o `agendar(dia, hora)` do `Atendimento` nem sabe que a cirurgia existe, mas a regra vale nele também, porque quem decide qual versão roda é o objeto.
+**8. Um nome, vários jeitos de chamar.** Sobrecarga: construtores que repassam com `this(...)` (o telefone vira "não informado", a especialidade vira "Clínico geral") e os métodos `agendar` e `cadastrar`, com o mesmo nome e parâmetros diferentes.
 
-**9. A clínica soma tudo o que é cobrável.** O ponto alto: o `faturamentoTotal` monta uma `List<Pagavel>` com os atendimentos realizados e as vendas, e soma com um único `for`. Cada objeto calcula o próprio valor. A venda de ração não é um atendimento, mas entra porque é `Pagavel`. A cirurgia cancelada fica de fora. Total: R$ 390,00.
+**9. A cirurgia tem uma regra a mais.** Sobrescrita: a `Cirurgia` exige 24 horas de antecedência, faz só essa checagem e repassa o resto para o `super.agendar`. Polimorfismo: o `agendar(dia, hora)` do `Atendimento` nem sabe que a cirurgia existe, mas a regra vale nele também, porque quem decide qual versão roda é o objeto.
 
-**10. A agenda se ordena sozinha.** O `Atendimento` implementa `Comparable`. Registramos fora de ordem (retorno, consulta, vacinação), e o `Collections.sort` usa o nosso `compareTo` para mostrar 14h, 15h e 16h. Quem não tem data vai para o fim.
+**10. A clínica soma tudo o que é cobrável.** O ponto alto: o `faturamentoTotal` monta uma `List<Pagavel>` com os atendimentos realizados e as vendas, e soma com um único `for`. Cada objeto calcula o próprio valor. A venda de ração não é um atendimento, mas entra porque é `Pagavel`. A cirurgia cancelada fica de fora. Total: R$ 390,00.
 
-**11. Dado ruim × regra quebrada.** Duas exceções próprias: `DadoInvalidoException` quando o dado é ruim (CPF curto, peso negativo) e `OperacaoInvalidaException` quando o dado é bom mas a regra foi quebrada (CPF repetido, cancelar o que já foi realizado). São unchecked: a demonstração captura e mostra a mensagem.
+**11. A agenda se ordena sozinha.** O `Atendimento` implementa `Comparable`. Registramos fora de ordem (retorno, consulta, vacinação), e o `Collections.sort` usa o nosso `compareTo` para mostrar 14h, 15h e 16h. Quem não tem data vai para o fim.
 
-**12. A demonstração.** Mostrar a saída (ou rodar ao vivo): a cirurgia recusada com 2 horas de antecedência, a agenda ordenada, os prontuários e os três números: R$ 390,00 no total, R$ 300,00 amanhã e R$ 90,00 hoje.
+**12. Dado ruim × regra quebrada.** Duas exceções próprias: `DadoInvalidoException` quando o dado é ruim (CPF curto, peso negativo) e `OperacaoInvalidaException` quando o dado é bom mas a regra foi quebrada (CPF repetido, cancelar o que já foi realizado). São unchecked: a demonstração captura e mostra a mensagem.
 
-**13. Os erros que encontramos.** Erros reais da implementação que o compilador não avisou: `||` no lugar de `&&`, `if`/`else` invertido na validação, `contains` comparando o objeto em vez do CPF, `==` em `String` e `return` dentro do laço. Todos apareceram testando casos fora do caminho feliz.
+**13. A demonstração.** Mostrar a saída (ou rodar ao vivo): a cirurgia recusada com 2 horas de antecedência, a agenda ordenada, os prontuários e os três números: R$ 390,00 no total, R$ 300,00 amanhã e R$ 90,00 hoje.
 
-**14. Da proposta ao código.** O que evoluiu: a `Clinica` no centro, o cancelamento com efeito, o prontuário em uso, a `VendaProduto` implementada e as exceções. Agradecer e abrir para perguntas.
+**14. Os erros que encontramos.** Erros reais da implementação que o compilador não avisou: `||` no lugar de `&&`, `if`/`else` invertido na validação, `contains` comparando o objeto em vez do CPF, `==` em `String` e `return` dentro do laço. Todos apareceram testando casos fora do caminho feliz.
+
+**15. Da proposta ao código.** O que evoluiu: a `Clinica` no centro, o cancelamento com efeito, o prontuário em uso, a `VendaProduto` implementada e as exceções. Agradecer e abrir para perguntas.
 
 ## Perguntas prováveis do professor
 
