@@ -23,7 +23,7 @@ public class Main {
 
     public static void main(String[] args) {
 
-        // ===================================================================
+
         System.out.println("=== 1. Cadastros ===");
         Clinica clinica = new Clinica("VetCare");
 
@@ -35,7 +35,7 @@ public class Main {
 
         Veterinario luis = new Veterinario("Luís Lima", "555.666.777-88", "CRMV 1234");
 
-        // sobrecarga: o mesmo cadastrar, um para Tutor e outro para Veterinario
+
         clinica.cadastrar(ana);
         clinica.cadastrar(luis);
 
@@ -49,7 +49,7 @@ public class Main {
         System.out.println("=== 2. Agendamentos ===");
         LocalDate amanha = LocalDate.now().plusDays(1);
 
-        // as duas versões do agendar (sobrecarga)
+
         Consulta c = new Consulta(rex, luis);
         c.agendar(amanha, LocalTime.of(14, 0));
 
@@ -61,7 +61,7 @@ public class Main {
 
         Cirurgia cir = new Cirurgia(rex, luis, 2);
         try {
-            // a Cirurgia sobrescreve o agendar: exige 24 horas de antecedência
+
             cir.agendar(LocalDateTime.now().plusHours(2));
         } catch (OperacaoInvalidaException e) {
             System.out.println("Erro esperado: " + e.getMessage());
@@ -73,17 +73,18 @@ public class Main {
         System.out.println(r);
         System.out.println(cir);
 
-        // ===================================================================
+
         System.out.println();
         System.out.println("=== 3. Registro na clínica ===");
-        // fora de ordem de propósito: a agenda vai mostrar a ordenação
+
+
         clinica.registrar(r);
         clinica.registrar(c);
         clinica.registrar(v);
         clinica.registrar(cir);
         System.out.println("Registrados na ordem: retorno, consulta, vacinação, cirurgia.");
 
-        // ===================================================================
+
         System.out.println();
         System.out.println("=== 4. Atendimentos ===");
         // os atendimentos são de amanhã, mas são "realizados" hoje só para simular o dia
@@ -94,27 +95,26 @@ public class Main {
         clinica.registrarVenda(new VendaProduto("Ração 1kg", 45.0, 2));
         System.out.println("Consulta, vacinação e retorno realizados. Cirurgia cancelada. Venda registrada.");
 
-        // ===================================================================
         System.out.println();
         System.out.println("=== 5. Agenda de amanhã (" + Formatador.data(amanha) + ") ===");
         for (Atendimento a : clinica.agendaDoDia(amanha)) {
             System.out.println(a);
         }
 
-        // ===================================================================
+
         System.out.println();
         System.out.println("=== 6. Prontuários ===");
         clinica.imprimirProntuario(rex);
         clinica.imprimirProntuario(mia);
 
-        // ===================================================================
+
         System.out.println();
         System.out.println("=== 7. Resumo e faturamento ===");
         clinica.imprimirResumo();
         System.out.println("Faturamento de amanhã: " + Formatador.moeda(clinica.faturamentoDoDia(amanha)));
         System.out.println("Faturamento de hoje: " + Formatador.moeda(clinica.faturamentoDoDia(LocalDate.now())));
 
-        // ===================================================================
+
         System.out.println();
         System.out.println("=== 8. Erros tratados ===");
         try {
@@ -138,7 +138,5 @@ public class Main {
             System.out.println("Cancelar consulta já realizada: " + e.getMessage());
         }
 
-        // 9. A linha abaixo nem compila, porque Atendimento é uma classe abstrata:
-        // Atendimento a = new Atendimento(rex, luis);
     }
 }
