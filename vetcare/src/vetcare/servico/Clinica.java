@@ -301,4 +301,14 @@ public class Clinica {
         System.out.println("Faturamento (atendimentos realizados + vendas): " + Formatador.moeda(faturamentoTotal()));
         System.out.println("==================");
     }
+
+    /** Imprime o prontuário de um animal com tutor cadastrado, uma anotação por linha. */
+    public void imprimirProntuario(Animal animal){
+        Prontuario prontuario = consultarProntuario(animal);
+        System.out.println(animal.getNome() + " (aberto em " + Formatador.data(prontuario.getAbertura()) + ", "
+                + prontuario.total() + " registro(s)):");
+        for(String registro : prontuario.getRegistros()){
+            System.out.println("  " + registro);
+        }
+    }
 }

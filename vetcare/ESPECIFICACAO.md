@@ -245,6 +245,7 @@ As assinaturas devem bater **exatamente** com o UML da seção 7. Todas as mensa
 - `faturamentoTotal()`: monta uma `List<Pagavel>` com os atendimentos **REALIZADOS** e todas as vendas, e soma com `for (Pagavel p : cobraveis) total += p.calcularValor();` **[polimorfismo via interface, como no slide 11]**. Atendimentos cancelados, pendentes ou só agendados não entram.
 - `faturamentoDoDia(LocalDate)`: mesma lógica, filtrando atendimentos realizados com `dataHora` naquele dia e vendas com `data` naquele dia.
 - `imprimirResumo()`: cabeçalho com o nome da clínica, todos os atendimentos (`toString`, com status), as vendas e a linha `"Faturamento (realizados + vendas): R$ 390,00"`.
+- `imprimirProntuario(Animal)`: usa o `consultarProntuario` (mesma validação) e imprime o nome do animal, a data de abertura, o total de registros e cada anotação numa linha.
 
 ---
 
@@ -314,6 +315,7 @@ class Clinica {
   +faturamentoTotal() double
   +faturamentoDoDia(LocalDate dia) double
   +imprimirResumo() void
+  +imprimirProntuario(Animal animal) void
 }
 
 class Pessoa {
