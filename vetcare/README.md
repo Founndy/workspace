@@ -6,7 +6,7 @@ O VetCare cadastra **tutores** e **veterinários**, liga **cães e gatos** aos s
 
 ## Como compilar e rodar
 
-Requer **JDK 17 ou mais recente**. Da pasta `vetcare`:
+Desenvolvido com o **JDK 21**; compila a partir do JDK 17. Da pasta `vetcare`:
 
 **Windows (PowerShell ou cmd)**
 
