@@ -1,0 +1,246 @@
+classDiagram
+direction TB
+
+class Pagavel {
+  <<interface>>
+  +calcularValor() double
+}
+class Agendavel {
+  <<interface>>
+  +agendar(LocalDateTime dataHora) void
+  +cancelar() void
+}
+class Comparable {
+  <<interface>>
+  +compareTo(Atendimento outro) int
+}
+
+class Clinica {
+  -String nome
+  -ArrayList~Tutor~ tutores
+  -ArrayList~Veterinario~ veterinarios
+  -ArrayList~Atendimento~ atendimentos
+  -ArrayList~VendaProduto~ vendas
+  +Clinica(String nome)
+  +cadastrar(Tutor tutor) void
+  +cadastrar(Veterinario veterinario) void
+  +buscarTutorPorCpf(String cpf) Tutor
+  +buscarVeterinarioPorCrmv(String crmv) Veterinario
+  +buscarAnimaisPorNome(String nome) List~Animal~
+  +buscarAtendimentoPorId(int id) Atendimento
+  +registrar(Atendimento atendimento) void
+  +registrarVenda(VendaProduto venda) void
+  +realizarAtendimento(Atendimento atendimento, String observacao) void
+  +cancelarAtendimento(Atendimento atendimento) void
+  +consultarProntuario(Animal animal) Prontuario
+  +agendaDoDia(LocalDate dia) List~Atendimento~
+  +faturamentoTotal() double
+  +faturamentoDoDia(LocalDate dia) double
+  +imprimirResumo() void
+  +imprimirProntuario(Animal animal) void
+  -cpfJaCadastrado(String cpf) boolean
+  -normalizaCpfClinica(String cpf) String
+  -animalEncontrado(Animal animal) boolean
+}
+
+class Pessoa {
+  <<abstract>>
+  -String nome
+  -String cpf
+  -String telefone
+  +Pessoa(String nome, String cpf)
+  +Pessoa(String nome, String cpf, String telefone)
+  +getNome() String
+  +setNome(String nome) void
+  +getCpf() String
+  +getTelefone() String
+  +setTelefone(String telefone) void
+  +getDescricao()* String
+  +toString() String
+  -validarNome(String nome) String
+  -normalizarCpf(String cpf) String
+}
+class Tutor {
+  -List~Animal~ animais
+  +Tutor(String nome, String cpf)
+  +Tutor(String nome, String cpf, String telefone)
+  +adicionarAnimal(Animal animal) void
+  +removerAnimal(Animal animal) boolean
+  +getAnimais() List~Animal~
+  +getDescricao() String
+}
+class Veterinario {
+  -String crmv
+  -String especialidade
+  +Veterinario(String nome, String cpf, String crmv)
+  +Veterinario(String nome, String cpf, String crmv, String especialidade)
+  +getCrmv() String
+  +getEspecialidade() String
+  +setEspecialidade(String especialidade) void
+  +getDescricao() String
+  -validarCrmv(String crmv) String
+}
+
+class Animal {
+  <<abstract>>
+  -String nome
+  -double peso
+  #Prontuario prontuario
+  +Animal(String nome, double peso)
+  +getNome() String
+  +setNome(String nome) void
+  +getPeso() double
+  +setPeso(double peso) void
+  +getProntuario() Prontuario
+  +getEspecie()* String
+  +toString() String
+  -validarNome(String nome) String
+  -validarPeso(double peso) double
+}
+class Cachorro {
+  -String raca
+  +Cachorro(String nome, double peso, String raca)
+  +getRaca() String
+  +getEspecie() String
+  +toString() String
+  -validarRaca(String raca) String
+}
+class Gato {
+  -boolean castrado
+  +Gato(String nome, double peso)
+  +Gato(String nome, double peso, boolean castrado)
+  +isCastrado() boolean
+  +getEspecie() String
+}
+class Prontuario {
+  -List~String~ registros
+  -LocalDate abertura
+  ~Prontuario()
+  +registrar(String anotacao) void
+  +total() int
+  +getRegistros() List~String~
+  +getAbertura() LocalDate
+}
+
+class Atendimento {
+  <<abstract>>
+  -int proximoId$
+  -int id
+  #Animal animal
+  #Veterinario veterinario
+  #LocalDateTime dataHora
+  -StatusAtendimento status
+  +Atendimento(Animal animal, Veterinario veterinario)
+  +agendar(LocalDateTime dataHora) void
+  +agendar(LocalDate dia, LocalTime hora) void
+  +cancelar() void
+  +realizar() void
+  +compareTo(Atendimento outro) int
+  +getId() int
+  +getAnimal() Animal
+  +getVeterinario() Veterinario
+  +getDataHora() LocalDateTime
+  +getStatus() StatusAtendimento
+  +getTipo()* String
+  +calcularValor()* double
+  +toString() String
+}
+class Consulta {
+  -double VALOR_CONSULTA$
+  -boolean retorno
+  +Consulta(Animal animal, Veterinario veterinario)
+  +Consulta(Animal animal, Veterinario veterinario, boolean retorno)
+  +isRetorno() boolean
+  +calcularValor() double
+  +getTipo() String
+}
+class Vacinacao {
+  -double TAXA_APLICACAO$
+  -String nomeVacina
+  -double precoVacina
+  +Vacinacao(Animal animal, Veterinario veterinario, double precoVacina)
+  +Vacinacao(Animal animal, Veterinario veterinario, String nomeVacina, double precoVacina)
+  +getNomeVacina() String
+  +getPrecoVacina() double
+  +calcularValor() double
+  +getTipo() String
+}
+class Cirurgia {
+  -double VALOR_BASE$
+  -double VALOR_HORA$
+  -int horas
+  +Cirurgia(Animal animal, Veterinario veterinario, int horas)
+  +getHoras() int
+  +agendar(LocalDateTime dataHora) void
+  +calcularValor() double
+  +getTipo() String
+}
+class StatusAtendimento {
+  <<enumeration>>
+  PENDENTE
+  AGENDADO
+  REALIZADO
+  CANCELADO
+}
+class VendaProduto {
+  -String descricao
+  -double precoUnitario
+  -int quantidade
+  -LocalDate data
+  +VendaProduto(String descricao, double precoUnitario, int quantidade)
+  +getDescricao() String
+  +getPrecoUnitario() double
+  +getQuantidade() int
+  +getData() LocalDate
+  +calcularValor() double
+  +toString() String
+}
+
+class Formatador {
+  <<utility>>
+  -Formatador()
+  +moeda(double valor)$ String
+  +dataHora(LocalDateTime dataHora)$ String
+  +data(LocalDate data)$ String
+}
+
+class RuntimeException
+class DadoInvalidoException {
+  +DadoInvalidoException(String message)
+}
+class OperacaoInvalidaException {
+  +OperacaoInvalidaException(String message)
+}
+
+%% Clínica no centro: conhece os cadastros, os atendimentos, as vendas e o prontuário
+Clinica "1" o-- "0..*" Tutor : cadastra
+Clinica "1" o-- "0..*" Veterinario : cadastra
+Clinica "1" o-- "0..*" Atendimento : registra
+Clinica "1" o-- "0..*" VendaProduto : registra
+Clinica ..> Animal : usa (busca)
+Clinica ..> Prontuario : usa (consulta e escreve)
+Clinica ..> Pagavel : usa (soma no faturamento)
+
+%% Herança
+Pessoa <|-- Tutor
+Pessoa <|-- Veterinario
+Animal <|-- Cachorro
+Animal <|-- Gato
+Atendimento <|-- Consulta
+Atendimento <|-- Vacinacao
+Atendimento <|-- Cirurgia
+RuntimeException <|-- DadoInvalidoException
+RuntimeException <|-- OperacaoInvalidaException
+
+%% Interfaces
+Pagavel <|.. Atendimento
+Agendavel <|.. Atendimento
+Comparable <|.. Atendimento
+Pagavel <|.. VendaProduto
+
+%% Relacionamentos do domínio
+Tutor "1" o-- "0..*" Animal : possui
+Animal "1" *-- "1" Prontuario : tem
+Atendimento "0..*" --> "1" Animal : atende
+Atendimento "0..*" --> "1" Veterinario : realizado por
+Atendimento --> "1" StatusAtendimento : status

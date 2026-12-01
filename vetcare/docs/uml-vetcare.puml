@@ -1,0 +1,263 @@
+@startuml uml-vetcare
+' VetCare: diagrama de classes com a Clinica no centro.
+' Interfaces em cima, pessoas à esquerda, atendimentos à direita,
+' animais embaixo; vendas, exceções e Formatador nos cantos.
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam class {
+  BackgroundColor White
+  BorderColor #2B2F36
+  ArrowColor #3A3F47
+}
+hide empty members
+
+package vetcare.contrato {
+  interface Pagavel {
+    +calcularValor() : double
+  }
+  interface Agendavel {
+    +agendar(dataHora : LocalDateTime) : void
+    +cancelar() : void
+  }
+}
+
+interface "Comparable<Atendimento>" as Comparable <<java.lang>> {
+  +compareTo(outro : Atendimento) : int
+}
+
+package vetcare.servico {
+  class Clinica #E3F1EE {
+    -nome : String
+    -tutores : ArrayList<Tutor>
+    -veterinarios : ArrayList<Veterinario>
+    -atendimentos : ArrayList<Atendimento>
+    -vendas : ArrayList<VendaProduto>
+    +Clinica(nome : String)
+    +cadastrar(tutor : Tutor) : void
+    +cadastrar(veterinario : Veterinario) : void
+    +buscarTutorPorCpf(cpf : String) : Tutor
+    +buscarVeterinarioPorCrmv(crmv : String) : Veterinario
+    +buscarAnimaisPorNome(nome : String) : List<Animal>
+    +buscarAtendimentoPorId(id : int) : Atendimento
+    +registrar(atendimento : Atendimento) : void
+    +registrarVenda(venda : VendaProduto) : void
+    +realizarAtendimento(atendimento : Atendimento, observacao : String) : void
+    +cancelarAtendimento(atendimento : Atendimento) : void
+    +consultarProntuario(animal : Animal) : Prontuario
+    +agendaDoDia(dia : LocalDate) : List<Atendimento>
+    +faturamentoTotal() : double
+    +faturamentoDoDia(dia : LocalDate) : double
+    +imprimirResumo() : void
+    +imprimirProntuario(animal : Animal) : void
+    -cpfJaCadastrado(cpf : String) : boolean
+    -normalizaCpfClinica(cpf : String) : String
+    -animalEncontrado(animal : Animal) : boolean
+  }
+}
+
+package vetcare.modelo {
+  abstract class Pessoa {
+    -nome : String
+    -cpf : String
+    -telefone : String
+    +Pessoa(nome : String, cpf : String)
+    +Pessoa(nome : String, cpf : String, telefone : String)
+    +getNome() : String
+    +setNome(nome : String) : void
+    +getCpf() : String
+    +getTelefone() : String
+    +setTelefone(telefone : String) : void
+    +{abstract} getDescricao() : String
+    +toString() : String
+    -validarNome(nome : String) : String
+    -normalizarCpf(cpf : String) : String
+  }
+  class Tutor {
+    -animais : List<Animal>
+    +Tutor(nome : String, cpf : String)
+    +Tutor(nome : String, cpf : String, telefone : String)
+    +adicionarAnimal(animal : Animal) : void
+    +removerAnimal(animal : Animal) : boolean
+    +getAnimais() : List<Animal>
+    +getDescricao() : String
+  }
+  class Veterinario {
+    -crmv : String
+    -especialidade : String
+    +Veterinario(nome : String, cpf : String, crmv : String)
+    +Veterinario(nome : String, cpf : String, crmv : String, especialidade : String)
+    +getCrmv() : String
+    +getEspecialidade() : String
+    +setEspecialidade(especialidade : String) : void
+    +getDescricao() : String
+    -validarCrmv(crmv : String) : String
+  }
+
+  abstract class Animal {
+    -nome : String
+    -peso : double
+    #prontuario : Prontuario
+    +Animal(nome : String, peso : double)
+    +getNome() : String
+    +setNome(nome : String) : void
+    +getPeso() : double
+    +setPeso(peso : double) : void
+    +getProntuario() : Prontuario
+    +{abstract} getEspecie() : String
+    +toString() : String
+    -validarNome(nome : String) : String
+    -validarPeso(peso : double) : double
+  }
+  class Cachorro {
+    -raca : String
+    +Cachorro(nome : String, peso : double, raca : String)
+    +getRaca() : String
+    +getEspecie() : String
+    +toString() : String
+    -validarRaca(raca : String) : String
+  }
+  class Gato {
+    -castrado : boolean
+    +Gato(nome : String, peso : double)
+    +Gato(nome : String, peso : double, castrado : boolean)
+    +isCastrado() : boolean
+    +getEspecie() : String
+  }
+  class Prontuario {
+    -registros : List<String>
+    -abertura : LocalDate
+    ~Prontuario()
+    +registrar(anotacao : String) : void
+    +total() : int
+    +getRegistros() : List<String>
+    +getAbertura() : LocalDate
+  }
+
+  abstract class Atendimento {
+    -{static} proximoId : int
+    -id : int
+    #animal : Animal
+    #veterinario : Veterinario
+    #dataHora : LocalDateTime
+    -status : StatusAtendimento
+    +Atendimento(animal : Animal, veterinario : Veterinario)
+    +agendar(dataHora : LocalDateTime) : void
+    +agendar(dia : LocalDate, hora : LocalTime) : void
+    +cancelar() : void
+    +realizar() : void
+    +compareTo(outro : Atendimento) : int
+    +getId() : int
+    +getAnimal() : Animal
+    +getVeterinario() : Veterinario
+    +getDataHora() : LocalDateTime
+    +getStatus() : StatusAtendimento
+    +{abstract} getTipo() : String
+    +{abstract} calcularValor() : double
+    +toString() : String
+  }
+  class Consulta {
+    -{static} VALOR_CONSULTA : double = 150.0
+    -retorno : boolean
+    +Consulta(animal : Animal, veterinario : Veterinario)
+    +Consulta(animal : Animal, veterinario : Veterinario, retorno : boolean)
+    +isRetorno() : boolean
+    +calcularValor() : double
+    +getTipo() : String
+  }
+  class Vacinacao {
+    -{static} TAXA_APLICACAO : double = 60.0
+    -nomeVacina : String
+    -precoVacina : double
+    +Vacinacao(animal : Animal, veterinario : Veterinario, precoVacina : double)
+    +Vacinacao(animal : Animal, veterinario : Veterinario, nomeVacina : String, precoVacina : double)
+    +getNomeVacina() : String
+    +getPrecoVacina() : double
+    +calcularValor() : double
+    +getTipo() : String
+  }
+  class Cirurgia {
+    -{static} VALOR_BASE : double = 500.0
+    -{static} VALOR_HORA : double = 120.0
+    -horas : int
+    +Cirurgia(animal : Animal, veterinario : Veterinario, horas : int)
+    +getHoras() : int
+    +agendar(dataHora : LocalDateTime) : void
+    +calcularValor() : double
+    +getTipo() : String
+  }
+  enum StatusAtendimento {
+    PENDENTE
+    AGENDADO
+    REALIZADO
+    CANCELADO
+  }
+  class VendaProduto {
+    -descricao : String
+    -precoUnitario : double
+    -quantidade : int
+    -data : LocalDate
+    +VendaProduto(descricao : String, precoUnitario : double, quantidade : int)
+    +getDescricao() : String
+    +getPrecoUnitario() : double
+    +getQuantidade() : int
+    +getData() : LocalDate
+    +calcularValor() : double
+    +toString() : String
+  }
+}
+
+package vetcare.excecao {
+  class DadoInvalidoException {
+    +DadoInvalidoException(message : String)
+  }
+  class OperacaoInvalidaException {
+    +OperacaoInvalidaException(message : String)
+  }
+}
+class RuntimeException <<java.lang>>
+
+package vetcare.util {
+  class Formatador <<utility>> {
+    -Formatador()
+    +{static} moeda(valor : double) : String
+    +{static} dataHora(dataHora : LocalDateTime) : String
+    +{static} data(data : LocalDate) : String
+  }
+}
+
+' ---- Clinica no centro ----
+Clinica "1" o-left- "0..*" Tutor : cadastra
+Clinica "1" o-left- "0..*" Veterinario : cadastra
+Clinica "1" o-right- "0..*" Atendimento : registra
+Clinica "1" o-left- "0..*" VendaProduto : registra
+Clinica .down.> Animal : <<usa>> busca
+Clinica .down.> Prontuario : <<usa>> consulta e escreve
+Clinica .up.> Pagavel : <<usa>> soma
+
+' ---- herança ----
+Pessoa <|-down- Tutor
+Pessoa <|-down- Veterinario
+Animal <|-down- Cachorro
+Animal <|-down- Gato
+Atendimento <|-down- Consulta
+Atendimento <|-down- Vacinacao
+Atendimento <|-down- Cirurgia
+RuntimeException <|-down- DadoInvalidoException
+RuntimeException <|-down- OperacaoInvalidaException
+
+' ---- interfaces ----
+Pagavel <|.down. Atendimento
+Agendavel <|.down. Atendimento
+Comparable <|.down. Atendimento
+Pagavel <|.. VendaProduto
+
+' ---- domínio ----
+Tutor "1" o-down- "0..*" Animal : possui
+Animal "1" *-right- "1" Prontuario : tem
+Atendimento "0..*" -down-> "1" Animal : atende
+Atendimento "0..*" --> "1" Veterinario : realizado por
+Atendimento -right-> "1" StatusAtendimento : status
+
+@enduml
