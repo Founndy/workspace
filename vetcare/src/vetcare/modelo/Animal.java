@@ -23,14 +23,14 @@ public abstract class Animal {
 
     private String validarNome(String nome){
         if(nome == null || nome.isBlank()){
-            throw new DadoInvalidoException("Nome invalido!");
+            throw new DadoInvalidoException("Nome inválido!");
         }
         return nome.trim();
     }
 
     private double validarPeso(double peso){
-        if(peso <= 0){
-            throw new DadoInvalidoException("Peso invalido!");
+        if(Double.isNaN(peso) || peso <= 0){
+            throw new DadoInvalidoException("Peso inválido!");
         }
         return peso;
     }

@@ -23,7 +23,7 @@ public class Tutor extends Pessoa{
     /** Adiciona um animal ao tutor; nulo ou repetido não é aceito. */
     public void adicionarAnimal(Animal animal){
         if(animal == null){
-            throw new DadoInvalidoException("Animal invalido!");
+            throw new DadoInvalidoException("Animal inválido!");
         }
         if(animais.contains(animal)){
             throw new OperacaoInvalidaException("Animal já adicionado!");
@@ -49,7 +49,11 @@ public class Tutor extends Pessoa{
     /** Descrição do tutor com o nome e a quantidade de animais. */
     @Override
     public String getDescricao(){
-        return "Tutor: " + getNome() + " ("+ animais.size() + " animais)";
+        String palavra = "animais";
+        if(animais.size() == 1){
+            palavra = "animal";
+        }
+        return "Tutor: " + getNome() + " ("+ animais.size() + " " + palavra + ")";
     }
 
 }

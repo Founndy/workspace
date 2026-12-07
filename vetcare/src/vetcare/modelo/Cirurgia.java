@@ -21,7 +21,7 @@ public class Cirurgia extends Atendimento{
         if(horas > 0){
             this.horas = horas;
         } else{
-            throw new DadoInvalidoException("horas invalido!");
+            throw new DadoInvalidoException("A cirurgia precisa ter pelo menos 1 hora.");
         }
     }
 

@@ -26,7 +26,7 @@ public abstract class Atendimento implements Pagavel, Agendavel,Comparable<Atend
     /** Cria o atendimento como PENDENTE, com o próximo id da sequência. */
     public Atendimento(Animal animal, Veterinario veterinario) {
         if(animal == null || veterinario == null) {
-            throw new DadoInvalidoException("Dados incorretos");
+            throw new DadoInvalidoException("Animal e veterinário são obrigatórios.");
         }
         this.veterinario = veterinario;
         this.animal = animal;
@@ -39,10 +39,10 @@ public abstract class Atendimento implements Pagavel, Agendavel,Comparable<Atend
     @Override
     public void agendar(LocalDateTime dataHora){
         if(dataHora == null) {
-            throw new DadoInvalidoException("Data invalida!");
+            throw new DadoInvalidoException("Data inválida!");
         }
         if(status == StatusAtendimento.CANCELADO || status == StatusAtendimento.REALIZADO){
-            throw new OperacaoInvalidaException("Status Invalido!");
+            throw new OperacaoInvalidaException("Não é possível agendar um atendimento realizado ou cancelado.");
         }
         if(dataHora.isBefore(LocalDateTime.now())){
             throw new OperacaoInvalidaException("Não é possível agendar no passado.");
@@ -65,7 +65,7 @@ public abstract class Atendimento implements Pagavel, Agendavel,Comparable<Atend
             throw new OperacaoInvalidaException("Não é possível cancelar um atendimento já realizado.");
         }
         if(status == StatusAtendimento.CANCELADO){
-            throw new OperacaoInvalidaException("O atendimento já está cancelado");
+            throw new OperacaoInvalidaException("O atendimento já está cancelado.");
         }
         status = StatusAtendimento.CANCELADO;
     }

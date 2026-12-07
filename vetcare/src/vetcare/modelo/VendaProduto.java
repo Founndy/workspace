@@ -24,13 +24,13 @@ public class VendaProduto implements Pagavel {
         }else{
             this.descricao = descricao;
         }
-        if(precoUnitario < 0){
-            throw new DadoInvalidoException("preço invalido!");
+        if(Double.isNaN(precoUnitario) || precoUnitario < 0){
+            throw new DadoInvalidoException("Preço inválido!");
         }else{
             this.precoUnitario = precoUnitario;
         }
         if(quantidade < 1){
-            throw new DadoInvalidoException("quantidade invalida!");
+            throw new DadoInvalidoException("Quantidade inválida!");
         }else{
             this.quantidade = quantidade;
         }

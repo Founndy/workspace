@@ -28,33 +28,42 @@ public class Clinica {
 
     /** Cria a clínica com o nome informado. */
     public Clinica(String nome){
-        this.nome = nome;
+        if(nome == null || nome.isBlank()){
+            throw new DadoInvalidoException("Nome da clínica inválido!");
+        }
+        this.nome = nome.trim();
     }
 
     /** Cadastra um veterinário; CPF ou CRMV já usados não são aceitos. */
     public void cadastrar(Veterinario veterinario){
         if(veterinario == null){
-            throw new DadoInvalidoException("Veterinario invalido!");
+            throw new DadoInvalidoException("Veterinário inválido!");
         }
 
         if(cpfJaCadastrado(veterinario.getCpf())){
-            throw new OperacaoInvalidaException("CPF ja cadastrado!");
+            throw new OperacaoInvalidaException("CPF já cadastrado!");
         }
 
         for(Veterinario e : veterinarios){
             if(e.getCrmv().equals(veterinario.getCrmv())){
-            throw new OperacaoInvalidaException("Crmv ja utilizado.");}
+            throw new OperacaoInvalidaException("CRMV já cadastrado!");}
         }
         veterinarios.add(veterinario);
     }
 
-    /** Cadastra um tutor; CPF já usado (por tutor ou veterinário) não é aceito. */
+    /** Cadastra um tutor; não aceita CPF já usado nem animal que já pertença a outro tutor. */
     public void cadastrar(Tutor tutor){
         if(tutor == null){
-            throw new DadoInvalidoException("Tutor Invalido!");
+            throw new DadoInvalidoException("Tutor inválido!");
         }
         if(cpfJaCadastrado(tutor.getCpf())){
-            throw new OperacaoInvalidaException("CPF ja cadastrado!");
+            throw new OperacaoInvalidaException("CPF já cadastrado!");
+        }
+        // o animal não guarda o tutor, então quem confere se ele já tem dono é a clínica
+        for(Animal animal : tutor.getAnimais()){
+            if(animalEncontrado(animal)){
+                throw new OperacaoInvalidaException("Esse animal já pertence a outro tutor cadastrado.");
+            }
         }
 
         tutores.add(tutor);
@@ -77,8 +86,9 @@ public class Clinica {
     /** Procura o veterinário pelo CRMV; devolve null se não achar. */
     public Veterinario buscarVeterinarioPorCrmv(String crmv){
         if(crmv == null){
-            throw new DadoInvalidoException("Crmv invalido!");
+            throw new DadoInvalidoException("CRMV inválido!");
         }
+        crmv = crmv.trim().toUpperCase();   // o Veterinario guarda o CRMV assim
         for(Veterinario e : veterinarios){
            if( e.getCrmv().equals(crmv)){
                return e;
@@ -114,7 +124,7 @@ public class Clinica {
     /** Devolve os animais com esse nome (sem diferenciar maiúsculas); lista vazia se nenhum. */
     public List<Animal> buscarAnimaisPorNome(String nome){
         if(nome == null || nome.isBlank()){
-            throw new DadoInvalidoException("Nome invalido!");
+            throw new DadoInvalidoException("Nome inválido!");
         }
         List<Animal> copyAnimais = new ArrayList<>();
 
@@ -134,7 +144,7 @@ public class Clinica {
         String digitos = "";
         int i = 0;
         if(cpf == null){
-            throw new DadoInvalidoException("Digite um CPF!");
+            throw new DadoInvalidoException("O CPF é obrigatório.");
         }
         while(i < cpf.length()){
             char c = cpf.charAt(i);
@@ -149,19 +159,19 @@ public class Clinica {
     /** Registra um atendimento pendente ou agendado, de veterinário e animal desta clínica, sem conflito de horário. */
     public void registrar(Atendimento atendimento){
         if(atendimento == null){
-            throw new DadoInvalidoException("Atendimento invalido!");
+            throw new DadoInvalidoException("Atendimento não registrado nesta clínica.");
         }
         if(atendimentos.contains(atendimento)){
-            throw new OperacaoInvalidaException("Atendimento ja registrado!");
+            throw new OperacaoInvalidaException("Atendimento já registrado!");
         }
         if(!veterinarios.contains(atendimento.getVeterinario())){
-            throw new OperacaoInvalidaException("Veterinario Invalido!");
+            throw new OperacaoInvalidaException("Veterinário não cadastrado nesta clínica.");
         }
         if(!animalEncontrado(atendimento.getAnimal())){
-            throw new OperacaoInvalidaException("Animal Invalido!");
+            throw new OperacaoInvalidaException("O animal não pertence a nenhum tutor cadastrado.");
         }
         if(atendimento.getStatus() != StatusAtendimento.AGENDADO && atendimento.getStatus() != StatusAtendimento.PENDENTE){
-            throw new OperacaoInvalidaException("Status Invalido!");
+            throw new OperacaoInvalidaException("Só é possível registrar atendimento pendente ou agendado.");
         }
         if (atendimento.getStatus() == StatusAtendimento.AGENDADO) {
             for (Atendimento o : atendimentos) {
@@ -182,7 +192,7 @@ public class Clinica {
             throw new DadoInvalidoException("Venda inválida!");
         }
         if(vendas.contains(venda)){
-            throw new OperacaoInvalidaException("Venda ja existente!");
+            throw new OperacaoInvalidaException("Venda já registrada!");
         }
         vendas.add(venda);
     }
@@ -197,10 +207,14 @@ public class Clinica {
         return false;
     }
 
-    /** Realiza um atendimento registrado e escreve a observação no prontuário do animal. */
+    /** Realiza um atendimento registrado e escreve a observação (obrigatória) no prontuário do animal. */
     public void realizarAtendimento(Atendimento atendimento, String observacao){
         if(!atendimentos.contains(atendimento)){
-            throw new OperacaoInvalidaException("Atendimento invalido!");
+            throw new OperacaoInvalidaException("Atendimento não registrado nesta clínica.");
+        }
+        // valida antes de realizar: se a observação fosse recusada depois, o atendimento já estaria REALIZADO
+        if(observacao == null || observacao.isBlank()){
+            throw new DadoInvalidoException("A observação é obrigatória.");
         }
         atendimento.realizar();
 
@@ -213,17 +227,17 @@ public class Clinica {
     /** Cancela um atendimento registrado nesta clínica. */
     public void cancelarAtendimento(Atendimento atendimento) {
         if (!atendimentos.contains(atendimento)) {
-            throw new OperacaoInvalidaException("Atendimento invalido!");
+            throw new OperacaoInvalidaException("Atendimento não registrado nesta clínica.");
         }
         atendimento.cancelar();
     }
     /** Devolve o prontuário de um animal que tenha tutor cadastrado. */
     public Prontuario consultarProntuario(Animal animal){
         if(animal == null){
-            throw new DadoInvalidoException("Animal invalido!");
+            throw new DadoInvalidoException("Animal inválido!");
         }
         if(!animalEncontrado(animal)){
-            throw new OperacaoInvalidaException("Animal Invalido!");
+            throw new OperacaoInvalidaException("O animal não pertence a nenhum tutor cadastrado.");
         }
 
         return animal.getProntuario();

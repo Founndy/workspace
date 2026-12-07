@@ -40,6 +40,10 @@ Trabalho final da disciplina de POO: **VetCare**, sistema de gestão de clínica
 - **Bug escondido para a etapa 7 (testes):** o `NumberFormat` pt-BR põe um espaço inquebrável (caractere 160) depois do `R$`. Comparar com `"R$ 150,00"` digitado dá `false`. Já avisado a ele.
 - Ambiente: módulo `vetcare.iml` com `src` como fonte. O pacote foi criado por engano como `vercare` e corrigido para `vetcare`.
 
+## Auditoria (02/12 e 07/12)
+
+Furos achados e o que foi feito: mensagens com acento e mais claras; telefone validado também no construtor; especialidade em branco vira "Clínico geral"; nome da clínica obrigatório; CRMV guardado em maiúsculas e sem espaços nas pontas (a busca normaliza igual); peso e preço da venda recusam NaN; "(1 animal)" no singular; `cadastrar(Tutor)` recusa animal que já pertence a outro tutor; `realizarAtendimento` exige observação, conferida ANTES do `realizar()`. Ficaram documentados no README (decisão dele): conflito só no `registrar` e só pelo horário de início (sem duração); animal adicionado a um 2º tutor depois do cadastro; realizar atendimento futuro (a demo depende disso). Não corrigido, de propósito: id pulado quando o construtor da filha recusa o dado (o `super(...)` vem primeiro e já gasta o id). Item 1 (conflito ao agendar/reagendar depois do `registrar`) também ficou só documentado, por decisão dele (mudar o mínimo); a correção possível seria `Clinica.agendarAtendimento` com um `temConflito` extraído da guarda 6.
+
 ## Mudanças no UML em relação à especificação
 
 Citar no README e na apresentação como mudanças feitas no UML durante a implementação:

@@ -14,9 +14,12 @@ public class Vacinacao extends Atendimento {
     /** Cria a vacinação com o nome da vacina; preço negativo não é aceito. */
     public Vacinacao(Animal  animal, Veterinario veterinario,String nomeVacina, double precoVacina){
         super(animal,veterinario);
+        if(nomeVacina == null || nomeVacina.isBlank()){
+            nomeVacina = "Não informada";
+        }
         this.nomeVacina = nomeVacina;
         if (precoVacina >= 0) {this.precoVacina = precoVacina;}
-        else {throw new DadoInvalidoException("preço invalido!");
+        else {throw new DadoInvalidoException("Preço da vacina inválido!");
         }
     }
     /** Cria a vacinação sem o nome da vacina (fica "Não informada"). */

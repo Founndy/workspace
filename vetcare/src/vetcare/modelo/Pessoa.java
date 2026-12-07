@@ -18,7 +18,7 @@ public abstract class Pessoa {
    public  Pessoa(String nome, String cpf,String telefone) {
         this.nome = validarNome(nome);
         this.cpf = normalizarCpf(cpf);
-        this.telefone = telefone;
+        this.telefone = validarTelefone(telefone);
     }
 
     /**
@@ -57,15 +57,19 @@ public abstract class Pessoa {
 
     /** Troca o telefone; vazio ou nulo não é aceito. */
     public void setTelefone(String telefone){
+        this.telefone = validarTelefone(telefone);
+    }
+
+    private String validarTelefone(String telefone){
         if(telefone == null || telefone.isBlank()){
-            throw new DadoInvalidoException("Dado Invalido detectado,programa finalizado!");
+            throw new DadoInvalidoException("Telefone inválido!");
         }
-        this.telefone = telefone;
+        return telefone.trim();
     }
 
     private String validarNome(String nome){
         if(nome == null || nome.isBlank()){
-            throw new DadoInvalidoException("Nome Invalido!");
+            throw new DadoInvalidoException("Nome inválido!");
         }
         return nome.trim();
     }
@@ -74,7 +78,7 @@ public abstract class Pessoa {
         String digitos = "";
         int i = 0;
         if(cpf == null){
-            throw new DadoInvalidoException("Digite um CPF!");
+            throw new DadoInvalidoException("O CPF é obrigatório.");
         }
 
 
@@ -95,7 +99,7 @@ public abstract class Pessoa {
         j++;
         }
         if(digitos.length() != 11 || cout == 10){
-            throw new DadoInvalidoException("CPF invalido");
+            throw new DadoInvalidoException("CPF inválido!");
         }
 
         return digitos;

@@ -252,10 +252,14 @@ Recursos além do conteúdo: `enum` (`StatusAtendimento`), membros `static` (o c
 3. `registrarVenda` recusa a mesma venda registrada duas vezes. Duas vendas iguais de clientes diferentes continuam válidas, porque são objetos diferentes.
 4. A aplicação é só a demonstração automática, sem menu interativo.
 5. `Clinica` ganhou `imprimirProntuario`, ao lado do `imprimirResumo`.
+6. `cadastrar(Tutor)` recusa um tutor que traga um animal que já pertence a outro tutor cadastrado.
+7. `realizarAtendimento` exige uma observação, conferida antes de mudar o status, para o prontuário nunca receber uma anotação vazia.
 
 ## Limitações conhecidas
 
 - Sem persistência: os dados se perdem quando o programa termina.
 - O conflito de horário de um veterinário só é verificado no `registrar`; reagendar um atendimento já registrado não passa por essa checagem.
+- O conflito compara só o horário de início: a duração não é considerada. Uma cirurgia de 2 horas às 9h não impede uma consulta às 10h com o mesmo veterinário, porque só a cirurgia tem duração no sistema.
+- A clínica confere se um animal já tem tutor apenas no cadastro do tutor. Um animal adicionado depois a um segundo tutor (`tutor.adicionarAnimal`) não é barrado, porque o animal não guarda quem é o seu tutor.
 - O CPF é validado pela quantidade de dígitos e por não ter todos os dígitos iguais; os dígitos verificadores não são conferidos.
 - Na demonstração, os atendimentos marcados para amanhã são "realizados" hoje, só para simular o dia completo.

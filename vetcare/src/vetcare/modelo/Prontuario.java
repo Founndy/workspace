@@ -22,7 +22,7 @@ public class Prontuario {
     /** Acrescenta uma anotação; vazia ou nula não é aceita. */
     public void registrar(String anotacao){
         if(anotacao == null || anotacao.isBlank()){
-            throw  new DadoInvalidoException("Registro Invalido");
+            throw  new DadoInvalidoException("Anotação inválida!");
         }
         registros.add(anotacao);
     }
